@@ -5,11 +5,11 @@ function App() {
   const [quality, setQuality] = useState(0);
   const [sizeLock, setSizeLock] = useState(0);
   const [effort, setEffort] = useState(0);
-  const [source, setSource] = useState('');
-  const [output, setOutput] = useState('');
+  const [src, setSrc] = useState('');
+  const [dest, setDest] = useState('');
   const handleSubmit = () => {
-    if (!source) return;
-    const payload: Record<string, string | number> = { source };
+    if (!src) return;
+    const payload: Record<string, string | number> = { src };
     if (quality) {
       payload.quality = quality;
     }
@@ -19,12 +19,12 @@ function App() {
     if (effort) {
       payload.effort = effort;
     }
-    if (output) {
-      payload.output = output;
+    if (dest) {
+      payload.dest = dest;
     }
     window.electron.sendFileArgs(payload);
-    setSource('');
-    setOutput('');
+    setSrc('');
+    setDest('');
   };
   return (
     <div className="App">
@@ -51,8 +51,8 @@ function App() {
         <div>
           <label htmlFor="source">Source: </label>
           <input
-            value={source}
-            onChange={(evt) => setSource(evt.target.value)}
+            value={src}
+            onChange={(evt) => setSrc(evt.target.value)}
             id="source"
             type="text"
           />
@@ -60,8 +60,8 @@ function App() {
         <div>
           <label htmlFor="output">Output: </label>
           <input
-            value={output}
-            onChange={(evt) => setOutput(evt.target.value)}
+            value={dest}
+            onChange={(evt) => setDest(evt.target.value)}
             id="output"
             type="text"
           />
