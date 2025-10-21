@@ -12,12 +12,10 @@ type StaticData = {
 
 type View = 'CPU' | 'RAM' | 'STORAGE';
 
-type FrameWindowAction = 'CLOSE' | 'MAXIMIZE' | 'MINIMIZE';
+type FrameWindowAction = 'CLOSE' | 'MAXIMIZE' | 'MINIMIZE' | 'READ';
 
 type EventPayloadMapping = {
-  statistics: Statistics;
-  getStaticData: StaticData;
-  changeView: View;
+  sendFileArgs: any
   sendFrameAction: FrameWindowAction;
 };
 
@@ -25,13 +23,7 @@ type UnsubscribeFunction = () => void;
 
 interface Window {
   electron: {
-    subscribeStatistics: (
-      callback: (statistics: Statistics) => void
-    ) => UnsubscribeFunction;
-    getStaticData: () => Promise<StaticData>;
-    subscribeChangeView: (
-      callback: (view: View) => void
-    ) => UnsubscribeFunction;
+    sendFileArgs: (payload: any) => void;
     sendFrameAction: (payload: FrameWindowAction) => void;
   };
 }

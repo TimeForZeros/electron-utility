@@ -1,6 +1,5 @@
 import { app, BrowserWindow, Menu } from 'electron';
 import { ipcMainHandle, ipcMainOn, isDev } from './util.js';
-import { getStaticData, pollResources } from './resourceManager.js';
 import { getPreloadPath, getUIPath } from './pathResolver.js';
 
 app.on('ready', () => {
@@ -17,10 +16,8 @@ app.on('ready', () => {
     mainWindow.loadFile(getUIPath());
   }
 
-  pollResources(mainWindow);
-
-  ipcMainHandle('getStaticData', () => {
-    return getStaticData();
+  ipcMainOn('sendFileArgs', (payload) => {
+    console.log(payload);
   });
 
   ipcMainOn('sendFrameAction', (payload) => {
